@@ -1,0 +1,135 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>My Account - HomeDecor</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+{% include "navbar.html" %}
+<div class="account-container">
+
+    <h1>My Account</h1>
+
+    <!-- ACCOUNT INFORMATION -->
+    <div class="account-card">
+
+        <h2>Account Information</h2>
+
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+
+    </div>
+
+
+    <!-- DELIVERY ADDRESS -->
+    <div class="account-card">
+
+        <h2>Delivery Address</h2>
+
+        {% if address %}
+
+        <p><strong>{{ address.full_name }}</strong></p>
+
+        <p>{{ address.mobile }}</p>
+
+        <p>
+            {{ address.house }},
+            {{ address.area }},
+            {{ address.city }},
+            {{ address.state }} -
+            {{ address.pincode }}
+        </p>
+
+        <a href="{% url 'update_address' address.id %}"
+           class="account-btn">
+            UPDATE ADDRESS
+        </a>
+
+        {% else %}
+
+        <p>No delivery address added.</p>
+
+        <a href="{% url 'add_address' %}"
+           class="account-btn">
+            ADD ADDRESS
+        </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- MY ORDERS -->
+    <div class="account-card">
+
+        <h2>My Orders</h2>
+
+        {% if orders %}
+
+            <div class="account-orders">
+
+                {% for order in orders %}
+
+                <a href="{% url 'order_detail' order.id %}"
+                   class="order-card">
+
+                    <div>
+                        <strong>Order #{{ order.id }}</strong>
+                    </div>
+
+                    <p>Total: ₹{{ order.total_amount }}</p>
+
+                    <p>
+                        Status:
+                        <span class="order-status">
+                            {{ order.status }}
+                        </span>
+                    </p>
+
+                    <span class="view-order">
+                        View Order →
+                    </span>
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p>You have not placed any orders yet.</p>
+
+        {% endif %}
+
+    </div>
+
+
+   <div class="account-card">
+
+    <h2>Account Settings</h2>
+
+    <a href="{% url 'logout' %}" class="account-btn">
+        Logout
+    </a>
+
+    <a href="{% url 'delete_account' %}"
+       class="delete-account-link">
+        Delete Account
+    </a>
+
+</div>
+
+</div>
+{% include "footer.html" %}

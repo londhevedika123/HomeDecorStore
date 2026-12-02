@@ -1,0 +1,132 @@
+{% load static %}
+{% include "navbar.html" %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Home Decor Store</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body class="home-page">
+{% block content %}
+<!-- ================= HEADER ================= -->
+
+
+<!-- ================= CATEGORY ================= -->
+
+<section class="category-section">
+<div class="category-list">
+
+{% for category in logo_categories %}
+
+<div class="category-item">
+
+    <a href="{% url 'category_page' category.name %}">
+
+        <img src="{{ category.image.url }}" alt="{{ category.name }}">
+
+        <p>{{ category.name }}</p>
+
+    </a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+<!-- ================= BANNER ================= -->
+
+<section class="hero">
+
+<img src="{% static 'images/homepage.avif' %}" alt="Banner">
+
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="products">
+
+<h2>Featured Products</h2>
+
+<div class="product-container">
+
+{% for product in products %}
+{% if product.featured %}
+
+<div class="product-card">
+
+    <a href="{% url 'product_details' product.id %}" class="product-link">
+
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+        <h3>{{ product.name }}</h3>
+
+        <p class="price">
+            ₹{{ product.price }}
+
+            {% if product.old_price %}
+                <span>₹{{ product.old_price }}</span>
+            {% endif %}
+        </p>
+
+    </a>
+
+    <!-- ADD TO CART -->
+    <a href="{% url 'add_to_cart' product.id %}">
+        <button type="button">Add To Cart</button>
+    </a>
+
+</div>
+
+{% endif %}
+{% endfor %}
+
+</div>
+
+</section>
+
+
+
+<!-- ================= SHOP BY CATEGORY ================= -->
+
+<section class="shop-category">
+
+<h2>Shop By Category</h2>
+<div class="shop-grid">
+
+{% for category in shop_categories %}
+
+<a href="{% url 'category_page' category.name %}" class="card">
+
+    <img src="{{ category.image.url }}" alt="{{ category.name }}">
+
+    <div class="overlay">
+        <h3>{{ category.name|upper }}</h3>
+    </div>
+
+</a>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+{% endblock %}
+{% include "footer.html" %}
+</body>
+</html>

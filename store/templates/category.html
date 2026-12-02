@@ -1,0 +1,67 @@
+{% load static %}
+{% include "navbar.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | Home Decor</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1 style="text-align:center; margin:20px;">
+        {{ title }}
+    </h1>
+</header>
+
+<section class="products">
+
+    <div class="product-container">
+
+        {% if products %}
+
+            {% for product in products %}
+<div class="product-card">
+
+    <a href="{% url 'product_details' product.id %}" class="product-link">
+
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+        <h3>{{ product.name }}</h3>
+
+        <p class="price">
+            ₹{{ product.price }}
+
+            {% if product.old_price %}
+                <span>₹{{ product.old_price }}</span>
+            {% endif %}
+        </p>
+
+    </a>
+
+    <!-- ADD TO CART -->
+    <a href="{% url 'add_to_cart' product.id %}">
+        <button type="button">Add To Cart</button>
+    </a>
+
+</div>
+            
+            {% endfor %}
+
+        {% else %}
+
+            <h2 style="text-align:center;">
+                No Products Available
+            </h2>
+
+        {% endif %}
+
+    </div>
+
+</section>
+{% include "footer.html" %}
+</body>
+</html>

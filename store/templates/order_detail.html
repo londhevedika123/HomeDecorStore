@@ -1,0 +1,93 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Order #{{ order.id }} - HomeDecor</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+{% include "navbar.html" %}
+
+<div class="account-container">
+
+    <div class="account-card">
+
+        <h1>Order #{{ order.id }}</h1>
+
+        <p>
+            <strong>Status:</strong>
+            {{ order.status }}
+        </p>
+
+        <p>
+            <strong>Total:</strong>
+            ₹{{ order.total_amount }}
+        </p>
+
+    </div>
+
+
+    <div class="account-card">
+
+        <h2>Ordered Products</h2>
+
+        {% for item in order_items %}
+
+        <div class="order-card">
+
+            <strong>
+                {{ item.product.name }}
+            </strong>
+
+            <p>
+                Quantity: {{ item.quantity }}
+            </p>
+
+            <p>
+                Price: ₹{{ item.price }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div class="account-card">
+
+        <h2>Delivery Address</h2>
+
+        <p>
+            {{ order.address.full_name }}
+        </p>
+
+        <p>
+            {{ order.address.mobile }}
+        </p>
+
+        <p>
+            {{ order.address.house }},
+            {{ order.address.area }},
+            {{ order.address.city }},
+            {{ order.address.state }} -
+            {{ order.address.pincode }}
+        </p>
+
+    </div>
+
+</div>
+
+{% include "footer.html" %}
+
+</body>
+
+</html>

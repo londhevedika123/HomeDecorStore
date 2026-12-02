@@ -1,0 +1,139 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Register - HomeDecor</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+{% include "navbar.html" %}
+
+<div class="login-container">
+
+    <div class="left-panel">
+
+        <h1>HomeDecor</h1>
+
+        <h2>Create Your Account</h2>
+
+        <p>
+        Join HomeDecor and enjoy shopping with your saved cart, orders and wishlist.
+        </p>
+
+    </div>
+
+    <div class="right-panel">
+
+        <a href="javascript:history.back()" class="back-btn">
+            &#8592;
+        </a>
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+        Fill your details below
+        </p>
+
+        {% for message in messages %}
+
+        <div class="error-box">
+            {{ message }}
+        </div>
+
+        {% endfor %}
+
+        <form method="POST" autocomplete="off">
+
+            {% csrf_token %}
+
+            <input
+            type="text"
+            name="username"
+            placeholder="Username"
+            autocomplete="off"
+            required>
+
+            <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            autocomplete="off"
+            required>
+
+            <div class="password-box">
+
+                <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Password"
+                autocomplete="new-password"
+                required>
+
+                <i class="fa-solid fa-eye"
+                onclick="togglePassword('password')"></i>
+
+            </div>
+
+            <div class="password-box">
+
+                <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                placeholder="Confirm Password"
+                autocomplete="new-password"
+                required>
+
+                <i class="fa-solid fa-eye"
+                onclick="togglePassword('confirm_password')"></i>
+
+            </div>
+
+            <button type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="register-text">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+    </div>
+
+</div>
+
+{% include "footer.html" %}
+
+<script>
+function togglePassword(id) {
+
+    const x = document.getElementById(id);
+
+    if (x.type === "password") {
+        x.type = "text";
+    } else {
+        x.type = "password";
+    }
+
+}
+</script>
+
+</body>
+</html>

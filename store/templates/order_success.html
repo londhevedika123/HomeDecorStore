@@ -1,0 +1,84 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% include "navbar.html" %}
+<div class="order-success-page">
+
+    <div class="success-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h1>Order Placed Successfully!</h1>
+
+        <p class="success-message">
+            Thank you for shopping with HomeDecor.
+            Your order has been placed successfully.
+        </p>
+
+        <div class="order-info">
+
+            <div>
+                <span>Order ID</span>
+                <strong>#{{ order.id }}</strong>
+            </div>
+
+            <div>
+                <span>Total Amount</span>
+                <strong>₹{{ order.total_amount }}</strong>
+            </div>
+
+            <div>
+                <span>Payment</span>
+                <strong>{{ order.get_payment_method_display }}</strong>
+            </div>
+
+            <div>
+                <span>Status</span>
+                <strong>{{ order.status }}</strong>
+            </div>
+
+        </div>
+
+        <div class="delivery-box">
+
+            <h3>Delivery Address</h3>
+
+            <p>
+                <strong>{{ order.address.full_name }}</strong>
+            </p>
+
+            <p>
+                {{ order.address.house }},
+                {{ order.address.area }}
+            </p>
+
+            {% if order.address.landmark %}
+            <p>
+                {{ order.address.landmark }}
+            </p>
+            {% endif %}
+
+            <p>
+                {{ order.address.city }},
+                {{ order.address.state }}
+                - {{ order.address.pincode }}
+            </p>
+
+            <p>
+                Mobile: {{ order.address.mobile }}
+            </p>
+
+        </div>
+
+        <div class="success-buttons">
+
+            <a href="{% url 'home' %}" class="continue-btn">
+                Continue Shopping
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

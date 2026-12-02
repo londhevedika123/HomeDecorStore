@@ -1,0 +1,120 @@
+<footer class="footer">
+
+<div class="footer-content">
+
+<div class="footer-box">
+
+<h3>Support</h3>
+
+<p><a href="#" onclick="openPopup('about')">About Us</a></p>
+
+<p><a href="#" onclick="openPopup('contact')">Contact Us</a></p>
+
+<p><a href="{% url 'feedback' %}">Feedback</a></p>
+
+<p><a href="#" onclick="openPopup('refund')">Refund Policy</a></p>
+
+<p><a href="#" onclick="openPopup('privacy')">Privacy Policy</a></p>
+
+</div>
+
+<div class="footer-box">
+
+<h3>HomeDecor</h3>
+
+<p>Premium Home Decor Store</p>
+
+<p>Beautiful Furniture & Lighting</p>
+
+<p>Quality Products</p>
+
+<p style="margin-top:15px;">
+© 2026 HomeDecor. All Rights Reserved.
+</p>
+
+</div>
+
+</div>
+
+</footer>
+
+<!-- Popup -->
+
+<div id="popup" class="popup">
+
+<div class="popup-content">
+
+<span class="close" onclick="closePopup()">&times;</span>
+
+<h2 id="popup-title"></h2>
+
+<p id="popup-text"></p>
+
+</div>
+
+</div>
+
+<script>
+
+function openPopup(type){
+
+let title="";
+let text="";
+
+if(type=="about"){
+
+title="About Us";
+
+text="HomeDecor Store is an online shopping website that provides stylish furniture, lighting, wall decor, kitchen accessories and decorative products. Our goal is to provide quality home decor items at affordable prices with a simple shopping experience.";
+
+}
+
+else if(type=="contact"){
+
+title="Contact Us";
+
+text="Phone: +91 7588028274\n\nEmail: support@homedecor.com\n\nAddress: Konkan, Maharashtra, India\n\nWorking Hours: Monday to Saturday (10 AM - 7 PM)";
+
+}
+
+else if(type=="refund"){
+
+title="Refund Policy";
+
+text="Products can be returned within 7 days if they are damaged or defective. The refund amount will be credited after inspection.";
+
+}
+
+else if(type=="privacy"){
+
+title="Privacy Policy";
+
+text="We respect your privacy. Customer information is used only for order processing and is never shared with third parties.";
+
+}
+
+document.getElementById("popup-title").innerHTML=title;
+
+document.getElementById("popup-text").innerText=text;
+
+document.getElementById("popup").style.display="flex";
+
+}
+
+function closePopup(){
+
+document.getElementById("popup").style.display="none";
+
+}
+
+window.onclick=function(event){
+
+if(event.target==document.getElementById("popup")){
+
+closePopup();
+
+}
+
+}
+
+</script>

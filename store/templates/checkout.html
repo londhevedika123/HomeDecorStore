@@ -1,0 +1,199 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Checkout</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body class="checkout-page">
+
+{% include "navbar.html" %}
+
+<div class="checkout-container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="checkout-left">
+
+        
+<!-- Address Card -->
+
+<!-- Address Card -->
+
+<div class="checkout-card">
+
+    <div class="checkout-title">
+        DELIVERY ADDRESS
+    </div>
+
+    {% if addresses %}
+
+        {% for addr in addresses %}
+
+        <div class="address-box">
+
+            <label>
+
+                <input
+                    type="radio"
+                    name="selected_address"
+                    value="{{ addr.id }}"
+                    form="place-order-form"
+                    {% if forloop.first %}checked{% endif %}
+                >
+
+                <strong>{{ addr.full_name }}</strong>
+
+            </label>
+
+            <p>{{ addr.mobile }}</p>
+
+            <p>
+                {{ addr.house }},
+                {{ addr.area }},
+                {{ addr.city }},
+                {{ addr.state }} -
+                {{ addr.pincode }}
+            </p>
+
+            {% if addr.landmark %}
+                <p>
+                    Landmark: {{ addr.landmark }}
+                </p>
+            {% endif %}
+
+            <a
+                href="{% url 'update_address' addr.id %}"
+                class="change-btn">
+                UPDATE ADDRESS
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="address-box">
+
+            <p>No Address Added</p>
+
+        </div>
+
+    {% endif %}
+    
+<a href="{% url 'add_address' %}" class="add-address-btn">
+    + ADD ADDRESS
+</a>
+
+</div>
+
+        <!-- Product List -->
+
+        <div class="checkout-card">
+
+            {% for item in cart_items %}
+
+            <div class="checkout-product">
+
+                <img src="{{ item.product.image.url }}">
+
+                <div>
+
+                    <h3>{{ item.product.name }}</h3>
+
+                    <p>Qty : {{ item.quantity }}</p>
+
+                    <h2>₹{{ item.total_price }}</h2>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="checkout-right">
+
+        <div class="price-card">
+
+            <h2>PRICE DETAILS</h2>
+
+            <hr>
+
+            <div class="price-row">
+
+                <span>Price</span>
+
+                <span>₹{{ total_old_price }}</span>
+
+            </div>
+
+            <div class="price-row">
+
+                <span>Discount</span>
+
+                <span class="green">
+
+                    - ₹{{ total_discount }}
+
+                </span>
+
+            </div>
+            
+
+            <div class="price-row">
+
+                <span>Delivery Charges</span>
+
+                <span class="green">
+
+                    FREE
+
+                </span>
+
+            </div>
+
+            <hr>
+
+            <div class="price-row total-row">
+
+                <span>Total Amount</span>
+
+                <span>₹{{ total }}</span>
+
+            </div>
+
+   <form method="POST" action="{% url 'place_order' %}">
+    {% csrf_token %}
+
+    <button type="submit" class="place-order-btn">
+        PLACE ORDER
+    </button>
+</form>
+
+        </div>
+
+    </div>
+
+</div>
+{% include "footer.html" %}
+</body>
+
+</html>

@@ -1,0 +1,94 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Feedback</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+{% include "navbar.html" %}
+
+<div class="feedback-container">
+
+<h1>We'd Love Your Feedback ❤️</h1>
+
+{% for message in messages %}
+
+<p class="success-message">
+
+{{ message }}
+
+</p>
+
+{% endfor %}
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+type="text"
+name="name"
+placeholder="Your Name"
+required>
+
+<input
+type="email"
+name="email"
+placeholder="Email"
+required>
+
+<input
+type="text"
+name="subject"
+placeholder="Subject"
+required>
+
+<select
+name="rating"
+required>
+
+<option value="">Select Rating</option>
+
+<option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+
+<option value="4">⭐⭐⭐⭐ Very Good</option>
+
+<option value="3">⭐⭐⭐ Good</option>
+
+<option value="2">⭐⭐ Fair</option>
+
+<option value="1">⭐ Poor</option>
+
+</select>
+
+<textarea
+name="message"
+rows="6"
+placeholder="Write your feedback..."
+required></textarea>
+
+<button
+type="submit">
+
+Submit Feedback
+
+</button>
+
+</form>
+
+</div>
+
+{% include "footer.html" %}
+
+</body>
+
+</html>

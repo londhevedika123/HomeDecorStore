@@ -1,0 +1,94 @@
+{% extends "home.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container" style="margin-top:40px;">
+
+<h2 style="text-align:center;">❤️ My Wishlist</h2>
+
+<div class="product-container">
+
+{% if user.is_authenticated %}
+
+    {% for item in items %}
+
+    <div class="product-card">
+
+        <a href="{% url 'product_details' item.product.id %}">
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+        </a>
+
+        <h3>{{ item.product.name }}</h3>
+
+        <p class="price">
+            ₹{{ item.product.price }}
+
+            {% if item.product.old_price %}
+            <span>₹{{ item.product.old_price }}</span>
+            {% endif %}
+        </p>
+
+        <a href="{% url 'add_to_cart' item.product.id %}">
+            <button>Add To Cart</button>
+        </a>
+
+    </div>
+
+    {% empty %}
+
+    <h3>No products in Wishlist.</h3>
+
+    {% endfor %}
+
+{% else %}
+
+    {% for item in items %}
+
+    <div class="product-card">
+
+        <a href="{% url 'product_details' item.id %}">
+            <img src="{{ item.image.url }}" alt="{{ item.name }}">
+        </a>
+
+        <h3>{{ item.name }}</h3>
+
+        <p class="price">
+            ₹{{ item.price }}
+
+            {% if item.old_price %}
+            <span>₹{{ item.old_price }}</span>
+            {% endif %}
+        </p>
+
+        <a href="{% url 'add_to_cart' item.id %}">
+            <button>Add To Cart</button>
+        </a>
+
+    </div>
+
+
+    {% empty %}
+
+    <h3>No products in Wishlist.</h3>
+
+    {% endfor %}
+
+{% endif %}
+
+</div>
+
+</div>
+
+
+<div style="text-align:center; margin-top:40px; margin-bottom:40px;">
+
+    <a href="{% url 'home' %}">
+        <button class="continue-shopping-btn">
+            Continue Shopping
+        </button>
+    </a>
+
+</div>
+
+{% endblock %}

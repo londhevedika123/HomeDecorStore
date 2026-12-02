@@ -1,0 +1,62 @@
+{% extends 'home.html' %}
+{% load static %}
+{% include "navbar.html" %}
+{% block content %}
+
+<section class="product-details">
+
+    <div class="product-image">
+
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+    </div>
+
+    <h1>{{ product.name }}</h1>
+
+    <h2>₹{{ product.price }}</h2>
+
+     <p>{{ product.description }}</p>
+
+        <div class="quantity">
+
+            <button>-</button>
+
+            <span>1</span>
+
+            <button>+</button>
+
+        </div>
+
+        <div class="product-buttons">
+
+{% if product.id|stringformat:"s" in request.session.cart %}
+
+<a href="{% url 'cart' %}" class="cart-btn">
+
+Go To Cart
+
+</a>
+
+{% else %}
+
+<a href="{% url 'add_to_cart' product.id %}" class="cart-btn">
+
+Add To Cart
+
+</a>
+
+{% endif %}
+
+<a href="{% url 'checkout' %}" class="buy-btn">
+
+Buy Now
+
+</a>
+
+</div>
+
+    </div>
+
+</section>
+{% include "footer.html" %}
+{% endblock %}

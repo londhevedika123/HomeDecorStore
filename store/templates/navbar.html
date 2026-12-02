@@ -1,0 +1,200 @@
+<!-- ================= HEADER ================= -->
+ <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<header>
+
+<nav class="navbar">
+
+<div class="logo-section">
+
+    {% if request.path != '/' %}
+
+    <a href="javascript:history.back()" class="back-btn">
+    &#8592;
+    </a>
+
+    {% endif %}
+
+    <a href="{% url 'home' %}" class="logo">
+        HomeDecor
+    </a>
+
+</div>
+
+<ul class="menu">
+<li><a href="{% url 'category_page' 'New Arrival' %}">New Arrival</a></li>
+<li><a href="{% url 'category_page' 'Decor' %}">Decor</a></li>
+<li><a href="{% url 'category_page' 'Furniture' %}">Furniture</a></li>
+<li><a href="{% url 'category_page' 'Wall Decor' %}">Wall Decor</a></li>
+<li><a href="{% url 'category_page' 'Kitchen' %}">Kitchen</a></li>
+<li><a href="{% url 'category_page' 'Lighting' %}">Lighting</a></li>
+<li><a href="{% url 'category_page' 'Artistry Glass' %}">Artistry Glass</a></li>
+
+</ul>
+
+<div class="right">
+
+<div class="search-box">
+
+<form action="{% url 'search_products' %}" method="GET">
+
+<input
+    type="text"
+    id="searchInput"
+    name="q"
+    placeholder="Search Products"
+    autocomplete="off">
+
+<button type="submit">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+</button>
+
+</form>
+<div id="suggestions" class="suggestions-box"></div>
+</div>
+
+{% if user.is_authenticated %}
+
+<a href="{% url 'my_account' %}">
+    <i class="fa-regular fa-user"></i>
+    {{ user.username }}
+</a>
+
+<a href="{% url 'wishlist' %}">
+    ❤️ Wishlist
+
+    {% if wishlist_count > 0 %}
+        <span class="cart-badge">
+            {{ wishlist_count }}
+        </span>
+    {% endif %}
+</a>
+
+<a href="{% url 'cart' %}">
+    <i class="fa-solid fa-cart-shopping"></i>
+    Cart
+
+    {% if cart_count > 0 %}
+        <span class="cart-badge">
+            {{ cart_count }}
+        </span>
+    {% endif %}
+</a>
+
+<a href="{% url 'logout' %}">
+    Logout
+</a>
+
+{% else %}
+
+<a href="{% url 'login' %}">
+    <i class="fa-regular fa-user"></i>
+    Account
+</a>
+
+<a href="{% url 'wishlist' %}">
+    ❤️ Wishlist
+
+    {% if wishlist_count > 0 %}
+        <span class="cart-badge">
+            {{ wishlist_count }}
+        </span>
+    {% endif %}
+</a>
+
+<a href="{% url 'cart' %}">
+    <i class="fa-solid fa-cart-shopping"></i>
+
+    Cart
+
+    {% if cart_count > 0 %}
+        <span class="cart-badge">
+            {{ cart_count }}
+        </span>
+    {% endif %}
+</a>
+{% endif %}
+</div>
+
+</nav>
+
+</header>
+<script>
+
+const input = document.getElementById("searchInput");
+
+const box = document.getElementById("suggestions");
+
+input.addEventListener("keyup", function(){
+
+    let query = input.value;
+
+    if(query.length == 0){
+
+        box.style.display = "none";
+
+        return;
+
+    }
+
+    fetch("/search-suggestions/?q=" + query)
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        box.innerHTML = "";
+
+        if(data.length == 0){
+
+            box.style.display = "none";
+
+            return;
+
+        }
+
+        data.forEach(product => {
+
+    box.innerHTML += `
+
+    <div class="suggestion-item"
+
+    onclick="window.location='/product/${product.id}/'">
+
+        <img src="${product.image}" class="suggestion-img">
+
+        <div class="suggestion-info">
+
+            <h4>${product.name}</h4>
+
+            <p>${product.category}</p>
+
+            <span>₹${product.price}</span>
+
+        </div>
+
+    </div>
+
+    `;
+
+});
+
+        box.style.display = "block";
+
+    });
+
+});
+
+document.addEventListener("click", function(e){
+
+    if(!box.contains(e.target) && e.target != input){
+
+        box.style.display = "none";
+
+    }
+
+});
+
+</script>

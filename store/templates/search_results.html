@@ -1,0 +1,93 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Search Results</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+{% include "navbar.html" %}
+
+<div class="container" style="padding:30px;">
+
+    <h2>
+
+        Search Results for "{{ query }}"
+
+    </h2>
+
+    <br>
+
+    {% if products %}
+
+    <div class="product-container">
+
+        {% for product in products %}
+
+        <a href="{% url 'product_details' product.id %}" class="product-link">
+
+            <div class="product-card">
+
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+                <h3>{{ product.name }}</h3>
+
+                <p>₹{{ product.price }}</p>
+
+                {% if product.old_price %}
+
+                <p style="text-decoration:line-through;color:gray;">
+
+                    ₹{{ product.old_price }}
+
+                </p>
+
+                {% endif %}
+
+            </div>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div style="text-align:center;padding:80px;">
+
+        <h2>No Products Found 😔</h2>
+
+        <p>Try searching with another product name.</p>
+
+        <br>
+
+        <a href="{% url 'home' %}">
+
+            <button class="buy-btn">
+
+                Continue Shopping
+
+            </button>
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+{% include "footer.html" %}
+</html>

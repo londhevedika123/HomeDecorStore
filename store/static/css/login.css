@@ -1,0 +1,167 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Poppins, sans-serif;
+}
+
+body {
+    background: #f1f3f6;
+    min-height: 100vh;
+    height: auto;
+    display: block;
+}
+
+/* Login card */
+.login-container {
+    width: 900px;
+    max-width: calc(100% - 40px);
+    display: flex;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+    margin: 70px auto 50px;
+}
+
+.left-panel {
+    width: 40%;
+    background: #2874f0;
+    color: #fff;
+    padding: 50px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.left-panel h1 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.left-panel h2 {
+    margin-bottom: 15px;
+}
+
+.left-panel p {
+    line-height: 28px;
+}
+
+.left-panel img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.right-panel {
+    width: 60%;
+    padding: 50px;
+    position: relative;
+}
+
+.right-panel .back-btn {
+    text-decoration: none;
+    font-size: 26px;
+    color: #333;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.right-panel h2 {
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.right-panel input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box i {
+    position: absolute;
+    right: 15px;
+    top: 16px;
+    cursor: pointer;
+    color: #777;
+}
+
+.right-panel button {
+    width: 100%;
+    padding: 14px;
+    background: #2874f0;
+    border: none;
+    color: white;
+    font-size: 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.right-panel button:hover {
+    background: #1b5fcc;
+}
+
+.register-text {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.register-text a {
+    text-decoration: none;
+    color: #2874f0;
+    font-weight: bold;
+}
+
+.error-box {
+    background: #ffe5e5;
+    color: red;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+    .login-container {
+        flex-direction: column;
+        width: calc(100% - 30px);
+        max-width: 450px;
+        margin: 35px auto;
+    }
+
+    .left-panel,
+    .right-panel {
+        width: 100%;
+    }
+
+    .left-panel {
+        padding: 30px;
+    }
+
+    .left-panel h1 {
+        font-size: 30px;
+    }
+
+    .left-panel img {
+        max-height: 180px;
+        align-self: center;
+    }
+
+    .right-panel {
+        padding: 50px 25px 30px;
+    }
+}

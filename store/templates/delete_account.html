@@ -1,0 +1,58 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Delete Account - HomeDecor</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+{% include "navbar.html" %}
+
+<div class="account-container">
+
+    <div class="account-card">
+
+        <h2>Delete Account</h2>
+
+        <p>
+            Are you sure you want to permanently delete your
+            HomeDecor account?
+        </p>
+
+        <p>
+            This action cannot be undone.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <button type="submit"
+                    class="delete-account-btn">
+                DELETE ACCOUNT
+            </button>
+
+            <a href="javascript:history.back()"
+   class="account-btn">
+    CANCEL
+</a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% include "footer.html" %}
+
+</body>
+
+</html>

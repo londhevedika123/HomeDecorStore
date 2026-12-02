@@ -1,0 +1,456 @@
+{% load static %}
+{% include "navbar.html" %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="product-details-container">
+
+    <!-- LEFT SIDE -->
+    <div class="product-image">
+
+        <img id="mainImage"
+             src="{{ product.image.url }}"
+             alt="{{ product.name }}"
+             class="main-image zoom-image">
+
+        <div class="thumbnail-wrapper">
+
+            <button class="slider-btn" onclick="slideLeft()">&#10094;</button>
+
+            <div class="thumbnail-container" id="thumbnailContainer">
+
+                <img src="{{ product.image.url }}"
+                     class="thumbnail"
+                     onclick="changeImage(this)">
+
+                {% for image in images %}
+                <img src="{{ image.image.url }}"
+                     class="thumbnail"
+                     onclick="changeImage(this)">
+                {% endfor %}
+
+            </div>
+
+            <button class="slider-btn" onclick="slideRight()">&#10095;</button>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="product-info">
+
+        {% if in_wishlist %}
+
+        <a href="{% url 'remove_from_wishlist' product.id %}" class="wishlist-btn active-heart">
+         ❤️
+        </a>
+
+        {% else %}
+
+        <a href="{% url 'add_to_wishlist' product.id %}" class="wishlist-btn">
+         🤍
+        </a>
+
+        {% endif %}
+
+        <h1>{{ product.name }}</h1>
+
+    
+
+        <h2>
+
+            ₹{{ product.price }}
+
+            {% if product.old_price %}
+            <span style="text-decoration:line-through;color:gray;">
+                ₹{{ product.old_price }}
+            </span>
+            {% endif %}
+
+        </h2>
+        
+        {% if product.stock > 0 %}
+    <p class="stock-status in-stock">
+        In Stock
+    </p>
+{% else %}
+    <p class="stock-status out-of-stock">
+        Out of Stock
+    </p>
+{% endif %}
+    
+
+        <h3>Description</h3>
+
+        <p>{{ product.description }}</p>
+
+        <h3>Quantity</h3>
+
+
+
+
+<!-- QUANTITY -->
+
+<div class="product-quantity">
+
+    <button type="button" onclick="decreaseQty()">−</button>
+
+    <span id="quantity">1</span>
+
+    <button type="button" onclick="increaseQty()">+</button>
+
+</div>
+
+<input type="hidden" id="product-quantity" value="1">
+
+
+<!-- BUTTONS -->
+
+{% if product.stock > 0 %}
+
+<div class="product-action-buttons">
+
+
+    <!-- ADD TO CART / GO TO CART -->
+
+    {% if product.id in cart_product_ids %}
+
+        <a href="{% url 'cart' %}">
+            <button type="button" class="cart-btn">
+                Go To Cart
+            </button>
+        </a>
+
+    {% else %}
+
+        <a href="{% url 'add_to_cart' product.id %}">
+            <button type="button" class="cart-btn">
+                Add To Cart
+            </button>
+        </a>
+
+    {% endif %}
+
+
+    <!-- BUY NOW -->
+
+    <a href="{% url 'buy_now' product.id %}"
+       class="product-buy-btn"
+       onclick="event.preventDefault(); buyNow();">
+
+        Buy Now
+
+    </a>
+
+
+</div>
+
+
+{% else %}
+
+<div class="product-action-buttons">
+
+    <button type="button"
+            class="cart-btn"
+            disabled>
+
+        OUT OF STOCK
+
+    </button>
+
+
+    <button type="button"
+            class="product-buy-btn"
+            disabled>
+
+        OUT OF STOCK
+
+    </button>
+
+</div>
+
+{% endif %}
+           
+
+
+
+<hr>
+
+<h3>Specifications</h3>
+
+<table class="spec-table">
+
+<tr>
+    <td>Material</td>
+    <td>{{ product.material }}</td>
+</tr>
+
+<tr>
+    <td>Color</td>
+    <td>{{ product.color }}</td>
+</tr>
+
+<tr>
+    <td>Brand</td>
+    <td>{{ product.brand }}</td>
+</tr>
+
+<tr>
+    <td>Warranty</td>
+    <td>{{ product.warranty }}</td>
+</tr>
+
+</table>
+        
+
+        <hr>
+
+        <h4>Delivery</h4>
+
+        <p>🚚 Free Delivery</p>
+
+        <p>💵 Cash on Delivery Available</p>
+
+        <p>🔄 7 Days Replacement</p>
+
+    </div>
+
+</div>
+
+<div class="rating-summary">
+
+    <div class="rating-left">
+
+        <h1>{{ average_rating }}</h1>
+
+        <p>⭐</p>
+
+        <small>{{ total_reviews }} Ratings</small>
+
+    </div>
+
+    <div class="rating-right">
+
+        <div class="rating-row">
+            <span>5 ★</span>
+            <div class="progress">
+                <div class="progress-fill" data-width="{{ five_percent }}"></div>
+            </div>
+            <span>{{ five }}</span>
+        </div>
+
+        <div class="rating-row">
+            <span>4 ★</span>
+            <div class="progress">
+                <div class="progress-fill" data-width="{{ four_percent }}"></div>
+            </div>
+            <span>{{ four }}</span>
+        </div>
+
+        <div class="rating-row">
+            <span>3 ★</span>
+            <div class="progress">
+                <div class="progress-fill" data-width="{{ three_percent }}"></div>
+            </div>
+            <span>{{ three }}</span>
+        </div>
+
+        <div class="rating-row">
+            <span>2 ★</span>
+            <div class="progress">
+                <div class="progress-fill" data-width="{{ two_percent }}"></div>
+            </div>
+            <span>{{ two }}</span>
+        </div>
+
+        <div class="rating-row">
+            <span>1 ★</span>
+            <div class="progress">
+                <div class="progress-fill" data-width="{{ one_percent }}"></div>
+            </div>
+            <span>{{ one }}</span>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CUSTOMER REVIEWS -->
+
+<section class="review-section">
+
+<h2>Customer Reviews</h2>
+
+{% if reviews %}
+
+    {% for review in reviews %}
+
+    <div class="review-card">
+
+        <h4>{{ review.name }}</h4>
+
+        <p>⭐ {{ review.rating }}/5</p>
+
+        <p>{{ review.comment }}</p>
+
+        <small>{{ review.created_at }}</small>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+<p>No reviews yet. Be the first to review this product.</p>
+
+{% endif %}
+
+<hr>
+
+<h2>Write a Review</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <input
+        type="text"
+        name="name"
+        placeholder="Your Name"
+        required>
+
+    <br><br>
+
+    <select name="rating" required>
+
+        <option value="">Select Rating</option>
+
+        <option value="5">⭐⭐⭐⭐⭐</option>
+        <option value="4">⭐⭐⭐⭐</option>
+        <option value="3">⭐⭐⭐</option>
+        <option value="2">⭐⭐</option>
+        <option value="1">⭐</option>
+
+    </select>
+
+    <br><br>
+
+    <textarea
+        name="comment"
+        rows="5"
+        placeholder="Write your review..."
+        required></textarea>
+
+    <br><br>
+
+    <button
+        type="submit"
+        class="buy-btn">
+
+        Submit Review
+
+    </button>
+
+</form>
+
+</section>
+
+<hr>
+
+<h2>Related Products</h2>
+
+<div class="product-container">
+
+{% for item in related_products %}
+
+<div class="product-card">
+
+    <a href="{% url 'product_details' item.id %}">
+        <img src="{{ item.image.url }}" alt="{{ item.name }}">
+    </a>
+
+    <h3>
+        <a href="{% url 'product_details' item.id %}">
+            {{ item.name }}
+        </a>
+    </h3>
+
+    <p class="price">
+        ₹{{ item.price }}
+
+        {% if item.old_price %}
+        <span>₹{{ item.old_price }}</span>
+        {% endif %}
+    </p>
+
+    <a href="{% url 'add_to_cart' item.id %}">
+        <button>Add To Cart</button>
+    </a>
+
+</div>
+
+{% empty %}
+
+<p>No related products available.</p>
+
+{% endfor %}
+
+</div>
+
+<script>
+
+function changeImage(img){
+    document.getElementById("mainImage").src=img.src;
+}
+
+const container=document.getElementById("thumbnailContainer");
+
+function slideLeft(){
+    container.scrollBy({left:-120,behavior:"smooth"});
+}
+
+function slideRight(){
+    container.scrollBy({left:120,behavior:"smooth"});
+}
+
+
+
+</script>
+<script>
+document.querySelectorAll(".progress-fill").forEach(function(bar) {
+    bar.style.width = bar.dataset.width + "%";
+});
+</script>
+<script>
+let quantity = 1;
+
+function increaseQty() {
+    quantity++;
+    document.getElementById("quantity").innerText = quantity;
+    document.getElementById("product-quantity").value = quantity;
+}
+
+function decreaseQty() {
+    if (quantity > 1) {
+        quantity--;
+        document.getElementById("quantity").innerText = quantity;
+        document.getElementById("product-quantity").value = quantity;
+    }
+}
+</script>
+<script>
+function buyNow() {
+    const quantity = document.getElementById("product-quantity").value;
+
+    window.location.href =
+        "{% url 'buy_now' product.id %}?quantity=" + quantity;
+}
+</script>
+{% include "footer.html" %}
+</body>
